@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,6 +40,19 @@ function assertFileExists(relativePath, label) {
   }
 }
 
+function getLastModified(relativePath) {
+  try {
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", relativePath], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
+}
+
 const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf8"));
 if (!Array.isArray(catalog)) {
   throw new Error("articles.json must contain an array.");
@@ -50,7 +64,7 @@ for (const page of STATIC_PAGES) {
   const filePath = page || "index.html";
   assertFileExists(filePath, "static page");
   const url = new URL(page, SITE_URL).href;
-  entries.set(url, null);
+  entries.set(url, getLastModified(filePath));
 }
 
 for (const article of catalog) {
@@ -59,16 +73,16 @@ for (const article of catalog) {
   }
 
   const relativePath = article.url.replace(/^\/+/, "");
-  if (!relativePath.startsWith("articles/") || relativePath.includes("..")) {
-    throw new Error(`Article URL must point to articles/: ${article.url}`);
+  if (!relativePath.startsWith("articles/") || relativePath.includes("..") || relativePath.includes("?") || relativePath.includes("#")) {
+    throw new Error(`Article URL must be a clean path under articles/: ${article.url}`);
   }
   assertFileExists(relativePath, "article");
 
   const url = new URL(relativePath, SITE_URL).href;
-  const lastmod = typeof article.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(article.date)
-    ? article.date
-    : null;
-  entries.set(url, lastmod);
+  if (entries.has(url)) {
+    throw new Error(`Duplicate sitemap URL: ${url}`);
+  }
+  entries.set(url, getLastModified(relativePath));
 }
 
 const urlsXml = [...entries.entries()]
