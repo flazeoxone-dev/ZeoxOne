@@ -10,6 +10,14 @@ on:
       - "sitemap.xml"
       - "scripts/generate-sitemap.mjs"
       - ".github/workflows/update-sitemap.yml"
+      - "index.html"
+      - "articles.html"
+      - "decouvrir-zeoxone.html"
+      - "recommandations.html"
+      - "a-propos.html"
+      - "mentions-legales.html"
+      - "politique-confidentialite.html"
+      - "methodologie-editoriale.html"
   workflow_dispatch:
 
 permissions:
@@ -27,13 +35,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Regenerate sitemap from articles.json
+      - name: Regenerate sitemap from repository content
         run: node scripts/generate-sitemap.mjs
 
       - name: Commit sitemap when changed
