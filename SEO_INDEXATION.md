@@ -2,21 +2,21 @@
 
 ## Ce qui est automatisé
 
-Lorsqu'un nouvel article est ajouté à `articles/` et référencé dans `articles.json`, puis que le changement arrive sur `main`, GitHub Actions exécute `scripts/generate-sitemap.mjs`.
+Lorsqu'un article est ajouté ou modifié dans `articles/` et référencé dans `articles.json`, puis que le changement arrive sur `main`, GitHub Actions exécute `scripts/generate-sitemap.mjs`.
 
 Le script :
 - vérifie que chaque URL d'article du catalogue correspond à un fichier HTML existant ;
 - reconstruit `sitemap.xml` à partir du catalogue et des pages publiques stables ;
-- conserve les dates d'article au format `lastmod` lorsqu'elles sont valides ;
+- utilise la date du dernier commit Git du fichier pour `lastmod`, plutôt que la date de publication ;
 - exclut `feedback.html` (volontairement en `noindex`), les paramètres de filtre et le doublon `index.html` ;
-- échoue si un article du catalogue pointe vers un fichier manquant ou un chemin invalide.
+- échoue si un article du catalogue pointe vers un fichier manquant, un chemin invalide ou une URL dupliquée.
 
 Le fichier `robots.txt` déclare déjà le sitemap de ZeoxOne. Google peut donc découvrir les nouvelles URLs à partir du sitemap mis à jour.
 
 ## Procédure pour chaque article
 
 1. Créer le fichier HTML dans `articles/`.
-2. Ajouter l'article à `articles.json` avec son URL relative et sa date.
+2. Ajouter l'article à `articles.json` avec son URL relative.
 3. Vérifier le HTML, les sources, le titre, la description, la canonical, le maillage interne et l'affichage mobile.
 4. Fusionner/pousser l'article sur `main`.
 5. Vérifier l'exécution du workflow **Update SEO sitemap** dans l'onglet Actions.
