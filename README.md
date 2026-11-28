@@ -258,3 +258,62 @@ Chaque article doit avoir un visuel éditorial propre, pertinent pour son sujet 
 - Présenter les ruptures comme des tensions observées chez certains revendeurs, et non comme une rupture universelle de toutes les PS5.
 - Expliquer précisément que l'approvisionnement en mémoire annoncé par Sony ne garantit pas à lui seul les stocks finis de chaque magasin.
 - Un tutoriel GTA VI doit rester sans spoiler, s'appuyer sur la documentation officielle et privilégier les paramètres d'interface, de lisibilité, de sous-titres, d'audio et de confort. Ne pas inventer de commandes ni de fonctions.
+
+## Plan de croissance éditoriale et commerciale
+
+### Positionnement
+
+ZeoxOne publie des guides gratuits, des explications et des comparatifs accessibles aux débutants sur l'informatique, le matériel PC, les logiciels, l'intelligence artificielle et le gaming. Chaque contenu doit aider le lecteur à comprendre un sujet, résoudre un problème ou prendre une décision éclairée.
+
+### Priorité : acquisition de trafic
+
+- Prioriser les sujets à intention claire : « comment choisir », « comment régler », « quelle différence », « est-ce compatible » et « quelles alternatives ».
+- Construire des grappes de contenus autour de sujets déjà couverts (par exemple : composants PC, écrans PC et performances gaming) plutôt que publier des sujets isolés.
+- Avant rédaction, vérifier la demande réelle dans Search Console, les suggestions de mots-clés et les résultats de recherche français. Ne pas choisir un sujet uniquement parce qu'il est tendance.
+- Chaque nouvel article doit être accessible depuis articles.json, apparaître dans les archives, être ajouté au sitemap et recevoir des liens contextuels depuis des pages pertinentes.
+- Ajouter des liens vers deux contenus connexes lorsque cela aide réellement le lecteur. Les liens vers recommandations.html doivent être contextuels et jamais forcés.
+- Ne pas créer de pages quasi identiques pour capter des variantes de mots-clés. Une page doit répondre à une intention distincte.
+
+### Distribution sociale
+
+- Pour chaque guide publié, préparer un carrousel Instagram qui résume les étapes ou critères essentiels.
+- Préparer un Reel Instagram et un YouTube Short à partir d'un angle concret du même sujet ; adapter le montage, le titre et l'appel à l'action à chaque plateforme.
+- Ajouter le lien de l'article pertinent dans la bio, la description ou le commentaire épinglé selon les fonctionnalités disponibles.
+- Utiliser des liens UTM distincts pour mesurer les visites venant d'Instagram et de YouTube. Exemple Instagram : https://flazeoxone-dev.github.io/ZeoxOne/?utm_source=instagram&utm_medium=social&utm_campaign=profile ; remplacer instagram par youtube pour le lien de profil YouTube.
+- Ne pas publier de simple annonce répétitive. Chaque contenu social doit apporter une information utile même sans cliquer vers le site.
+
+### Cadence de départ soutenable
+
+- 1 article documenté tous les 7 à 10 jours.
+- 1 carrousel Instagram par article.
+- 1 Reel Instagram et 1 YouTube Short par article, avec une adaptation native.
+- Réserver un créneau hebdomadaire à la mise à jour des articles existants et à la vérification des liens.
+
+### Mesure et décisions
+
+Suivre chaque semaine :
+- Search Console : clics, impressions, CTR, position moyenne, requêtes et pages qui progressent.
+- GA4 : sessions organiques, utilisateurs actifs, pages d'entrée, sessions engagées et événements utiles.
+- Instagram / YouTube : portée, vues, interactions, abonnés gagnés et clics vers le site lorsqu'ils sont disponibles.
+- Site : pages par session, retours vers les articles connexes et clics vers les recommandations.
+
+Ne pas confondre impressions, vues, clics et visiteurs uniques. Comparer des périodes de durée identique et tenir compte du délai de remontée des données.
+
+### Modèle économique hybride et transparence
+
+- Garder tous les guides accessibles gratuitement.
+- Commencer par des recommandations éditoriales utiles, avec critères de sélection, avantages, limites, date de vérification et liens vers les sites officiels.
+- N'ajouter un lien affilié qu'après vérification du programme et de ses conditions ; signaler clairement la relation commerciale à proximité du lien.
+- Ne jamais classer un produit plus haut en échange d'une commission. Séparer clairement les faits, les avis et les partenariats.
+- Reporter la publicité display et le sponsoring tant que le trafic et l'audience ne sont pas suffisamment réguliers.
+- Ne jamais inventer un test, une expérience personnelle, un partenariat ou un résultat commercial.
+
+### Contrôle avant publication
+
+- [ ] Le sujet répond à une intention de recherche ou à un besoin réel identifié.
+- [ ] Les sources sont ouvertes, fiables, datées et liées aux affirmations concernées.
+- [ ] L'article apporte une méthode, une comparaison ou une explication originale.
+- [ ] Les liens internes, le catalogue, le sitemap et les métadonnées sont cohérents.
+- [ ] Une déclinaison Instagram et une déclinaison YouTube sont préparées.
+- [ ] Les éventuels liens commerciaux sont vérifiés et signalés.
+- [ ] Le rendu mobile et les versions française et anglaise ont été contrôlés.
