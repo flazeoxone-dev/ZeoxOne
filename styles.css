@@ -607,3 +607,58 @@ html[data-theme="light"] .split-callout,
 html[data-theme="light"] .recommendations-note{
   color:#142638;
 }
+
+
+/* ===== Archive éditoriale ZeoxOne : navigation claire et espaces réguliers ===== */
+.archive-hero{padding-top:84px;padding-bottom:58px}
+.archive-hero h1{font-size:clamp(46px,6vw,68px);line-height:1.04;margin:22px 0 16px;letter-spacing:-2.8px}
+.archive-hero .hero-intro{max-width:660px;margin-bottom:0}
+.archive-hero-meta{display:flex;align-items:center;gap:12px;margin-top:27px;color:var(--muted);font:700 9px var(--display);letter-spacing:1.5px}
+.archive-meta-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.archive-library{padding-top:32px;padding-bottom:100px}
+.archive-heading{margin-bottom:26px}
+.archive-heading h2{font-size:clamp(30px,4vw,42px);margin-top:12px}
+.archive-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:17px}
+.archive-search-wrap{position:relative;display:block;width:min(100%,520px)}
+.archive-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-54%);font-size:25px;line-height:1;color:var(--muted);pointer-events:none}
+.archive-search{width:100%;max-width:none;min-height:50px;margin:0;padding:13px 16px 13px 48px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:500 13px var(--font);transition:border-color .2s,box-shadow .2s}
+.archive-search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.archive-search-status{flex:0 0 auto;margin:0;color:var(--muted);font-size:12px}
+.archive-filters{display:flex;flex-wrap:wrap;gap:9px;padding:4px 0 28px;border-bottom:1px solid var(--line)}
+.archive-filter{min-height:36px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:600 11px var(--font);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.archive-filter:hover{border-color:var(--accent);color:var(--text)}
+.archive-filter.is-active{background:var(--accent);border-color:var(--accent);color:#07131c}
+.archive-results-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:28px 0 18px}
+.archive-results-heading h3{margin:0;font-size:17px;letter-spacing:-.3px}
+.archive-results-heading>span{color:var(--muted);font-size:11px}
+.archive-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.archive-grid .feature-card{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}
+.archive-grid .feature-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 30px #0002}
+.archive-grid .feature-art{height:190px;background:var(--panel2)}
+.archive-grid .article-info{padding:19px 19px 21px}
+.archive-grid .article-meta{font-size:9px;letter-spacing:.8px;flex-wrap:wrap}
+.archive-grid .article-info h3{font-size:17px;line-height:1.35;margin:11px 0 8px}
+.archive-grid .article-info p{min-height:0;margin-bottom:17px;font-size:12px;line-height:1.65}
+.archive-grid .article-link{display:inline-flex;align-items:center;gap:5px}
+.archive-grid .article-card-link{display:block;height:100%}
+.archive-grid .article-cover{transition:transform .35s}
+.archive-grid .feature-card:hover .article-cover{transform:scale(1.035)}
+html[data-theme="light"] .archive-search{background:#f0f3f6;color:#172b3d;border-color:#bac7d3}
+html[data-theme="light"] .archive-filter{color:#40566b}
+html[data-theme="light"] .archive-filter.is-active{color:#fff}
+html[data-theme="light"] .archive-results-heading>span{color:#526477}
+@media(max-width:850px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-hero{padding-top:65px}}
+@media(max-width:620px){
+ .archive-hero{padding-top:48px;padding-bottom:36px}
+ .archive-hero h1{font-size:44px;letter-spacing:-2px}
+ .archive-library{padding-top:24px;padding-bottom:65px}
+ .archive-toolbar{display:block}
+ .archive-search-wrap{width:100%}
+ .archive-search-status{margin:10px 0 0}
+ .archive-filters{gap:7px;padding-bottom:22px}
+ .archive-filter{padding:8px 11px;font-size:10px}
+ .archive-results-heading{margin-top:23px}
+ .archive-results-heading>span{font-size:10px}
+ .archive-grid{grid-template-columns:1fr;gap:15px}
+ .archive-grid .feature-art{height:205px}
+}
