@@ -662,3 +662,37 @@ html[data-theme="light"] .archive-results-heading>span{color:#526477}
  .archive-grid{grid-template-columns:1fr;gap:15px}
  .archive-grid .feature-art{height:205px}
 }
+
+
+/* ===== Mise en avant ZeoxOne Shop sur la page d'accueil ===== */
+.main-nav .shop-nav-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #27618a;border-radius:999px;color:#dff5ff;background:linear-gradient(120deg,#0b2840,#102a42);font-weight:700}
+.main-nav .shop-nav-link span{color:var(--accent)}
+.main-nav .shop-nav-link:hover{border-color:var(--accent);background:#123752;color:#fff}
+.shop-showcase{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;margin-top:72px;margin-bottom:78px;padding:38px;border:1px solid #24445e;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,#123c5b 0%,transparent 42%),linear-gradient(125deg,#101b28,#0b1420 62%,#0b1c2b);box-shadow:0 24px 70px #0002}
+.shop-showcase:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#8bc8ef0b 1px,transparent 1px),linear-gradient(90deg,#8bc8ef0b 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.shop-showcase-copy,.shop-showcase-tiles{position:relative;z-index:1}
+.shop-showcase-brand{display:flex;align-items:center;gap:13px;margin-bottom:23px}
+.shop-showcase-brand img{width:58px;height:58px;object-fit:contain;border-radius:12px;box-shadow:0 8px 26px #0004}
+.shop-showcase-brand .eyebrow{margin-bottom:4px}
+.shop-showcase-kicker{display:block;color:#9eb4c9;font:700 8px var(--display);letter-spacing:1.7px}
+.shop-showcase h2{font:700 clamp(34px,4.4vw,51px)/1.04 var(--display);letter-spacing:-1.8px;margin:0 0 15px}
+.shop-showcase h2 span{color:#48c8f4}
+.shop-showcase-copy>p{max-width:470px;color:#b5c5d5;font-size:14px;line-height:1.8;margin-bottom:0}
+.shop-showcase-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:25px}
+.shop-showcase-status{display:flex;align-items:center;gap:9px;margin-top:24px;color:#8298ac;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.shop-showcase-status span{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8}
+.shop-showcase-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shop-showcase-tile{position:relative;display:flex;align-items:flex-end;min-height:145px;overflow:hidden;border:1px solid #41627a66;border-radius:12px;background:#0a1a2a;isolation:isolate}
+.shop-showcase-tile:first-child{grid-column:span 2;min-height:185px}
+.shop-showcase-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.shop-showcase-tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#020b16ed 0%,#020b1655 60%,#020b1610)}
+.shop-showcase-tile span{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;color:#f5f9fc;font:700 13px var(--display)}
+.shop-showcase-tile b{color:#61d5ff;font-size:16px}
+.shop-showcase-tile:hover{border-color:#45c9f5}
+.shop-showcase-tile:hover img{transform:scale(1.055)}
+html[data-theme="light"] .shop-showcase{background:radial-gradient(ellipse at 82% 18%,#d1eaf6 0%,transparent 42%),linear-gradient(125deg,#e9f1f7,#f7fafc 62%,#e5f1f7);border-color:#b9cedd;box-shadow:0 18px 48px #27465d12}
+html[data-theme="light"] .shop-showcase-copy>p{color:#40566b}
+html[data-theme="light"] .shop-showcase-kicker,html[data-theme="light"] .shop-showcase-status{color:#526b80}
+html[data-theme="light"] .shop-showcase-tile{border-color:#a9c2d3}
+@media(max-width:850px){.shop-showcase{grid-template-columns:1fr;gap:26px;margin-top:54px;margin-bottom:60px;padding:28px}.shop-showcase-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-showcase-tile,.shop-showcase-tile:first-child{grid-column:auto;min-height:145px}}
+@media(max-width:560px){.shop-showcase{padding:21px;margin-top:42px;margin-bottom:48px;border-radius:14px}.shop-showcase h2{font-size:36px}.shop-showcase-copy>p{font-size:13px}.shop-showcase-actions{gap:15px}.shop-showcase-tiles{gap:8px}.shop-showcase-tile,.shop-showcase-tile:first-child{min-height:112px}.shop-showcase-tile span{font-size:10px;padding:9px}.shop-showcase-brand img{width:50px;height:50px}}
