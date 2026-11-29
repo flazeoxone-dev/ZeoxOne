@@ -456,3 +456,81 @@ h1,h2,h3,p,a,button{overflow-wrap:break-word}
 .consent-accept{border-color:var(--accent);background:var(--accent);color:#071019}
 .consent-accept:hover,.consent-accept:focus-visible{filter:brightness(1.08)}
 @media(max-width:700px){.consent-panel{inset:auto 10px 10px;width:calc(100% - 20px);display:block;padding:16px}.consent-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}.consent-button{width:100%;min-height:44px}}
+
+
+/* ===== ZeoxOne : palette harmonisée sur toutes les pages ===== */
+/* Le thème clair reste légèrement bleuté/grisé pour éviter les surfaces blanches. */
+html[data-theme="light"]{
+  --bg:#e8edf2;
+  --panel:#f0f3f6;
+  --panel2:#dfe6ed;
+  --line:#c2cdd8;
+  --text:#1b2938;
+  --muted:#526477;
+  --accent:#087da8;
+  color-scheme:light;
+}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .announcement,
+html[data-theme="light"] .ticker,
+html[data-theme="light"] .topics-section,
+html[data-theme="light"] .recommendations-band{
+  background:#dfe6ed;border-color:#c5d0da;color:#43566a
+}
+html[data-theme="light"] .site-header{
+  background:rgba(232,237,242,.96);border-color:var(--line)
+}
+html[data-theme="light"] .main-nav,
+html[data-theme="light"] .footer-links,
+html[data-theme="light"] .footer-socials a,
+html[data-theme="light"] .text-link,
+html[data-theme="light"] .view-all{color:#405366}
+html[data-theme="light"] .feature-card,
+html[data-theme="light"] .recommendation-card,
+html[data-theme="light"] .topic-card,
+html[data-theme="light"] .feedback-form{
+  background:#eef2f6;border-color:#c7d1dc
+}
+html[data-theme="light"] .split-callout{
+  background:linear-gradient(115deg,#e4eaf0,#edf1f5);border-color:#c5d0da
+}
+html[data-theme="light"] .newsletter-section{
+  background:#dce6ee;border-color:#c3d1dc
+}
+html[data-theme="light"] .disclosure-panel,
+html[data-theme="light"] .callout{
+  background:#e1e9f0;border-color:#c2d0dc
+}
+html[data-theme="light"] .article p,
+html[data-theme="light"] .article li,
+html[data-theme="light"] .policy-content p,
+html[data-theme="light"] .policy-content li,
+html[data-theme="light"] .feedback-note,
+html[data-theme="light"] .recommendation-card p,
+html[data-theme="light"] .disclosure-panel p,
+html[data-theme="light"] .split-callout p,
+html[data-theme="light"] .newsletter-inner p{
+  color:#405366
+}
+html[data-theme="light"] .article th{background:#dfe6ed;color:#1b2938}
+html[data-theme="light"] .article td,
+html[data-theme="light"] .article th{border-color:#c4ced8;color:#405366}
+html[data-theme="light"] .archive-search,
+html[data-theme="light"] .feedback-form select,
+html[data-theme="light"] .feedback-form textarea{
+  background:#f0f3f6;color:#1b2938;border-color:#bac7d3
+}
+html[data-theme="light"] .article-heading-visual{background:#e1e8ef;border-color:#c4ced8}
+html[data-theme="light"] .article-heading-visual:after{
+  background:linear-gradient(90deg,#e1e8ef 0%,#e1e8efe8 27%,#e1e8ef99 68%,#e1e8ef 100%),linear-gradient(0deg,#e1e8ef 0%,transparent 60%,#e1e8ef 100%)
+}
+/* Bouton de thème : bordure unie et discrète, sans dégradé arc-en-ciel. */
+.theme-switch,
+html[data-theme="light"] .theme-switch{
+  border:1px solid var(--line)!important;
+  background:var(--panel)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  outline:none
+}
+.theme-switch:hover{border-color:var(--accent)!important}
