@@ -105,12 +105,13 @@ async function renderArticleCards(){
     const query=searchInput?searchInput.value.trim().toLocaleLowerCase(currentLang):"";
     const params=new URLSearchParams(window.location.search);
     const categoryFilter=(params.get("categorie")||"").toLocaleLowerCase("fr");
+    const legacyGuideFilter=categoryFilter==="tuto & guide";
     containers.forEach(container=>{
       const isHome=container.hasAttribute("data-articles-home");
       const limit=Number(container.dataset.articlesLimit||0);
       let visible=articles.filter(article=>{
         const category=(article.category||"").toLocaleLowerCase("fr");
-        const categoryMatch=(!categoryFilter||category===categoryFilter)&&(!selectedCategory||category===selectedCategory.toLocaleLowerCase("fr"));
+        const categoryMatch=((!categoryFilter||legacyGuideFilter)?(!categoryFilter||["TUTO","GUIDE"].includes((article.type||"").toUpperCase())):category===categoryFilter)&&(!selectedCategory||category===selectedCategory.toLocaleLowerCase("fr"));
         const text=[article.title,article.titleEn,article.description,article.descriptionEn,article.category,article.type].join(" ").toLocaleLowerCase(currentLang);
         return categoryMatch&&text.includes(query);
       }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
@@ -124,7 +125,7 @@ async function renderArticleCards(){
       container.innerHTML=visible.length?visible.map(article=>{
         const visualClass=article.visual==="hardware"?"art-chip":article.visual==="software"?"art-code":"art-game";
         const artwork=article.visual==="hardware"?'<div class="chip-lines"></div><div class="chip">CPU</div>':article.visual==="software"?'<div class="code-window"><span></span><span></span><span></span><pre>&lt;/&gt;<br>010101</pre></div>':'<div class="game-ring"></div><div class="game-cross">+</div>';
-        const categoryLabels={fr:{"Informatique":"INFORMATIQUE","Gaming":"GAMING","IA & Actualité":"IA & ACTUALITÉ","Matériel & PC":"MATÉRIEL & PC","Tuto & Guide":"TUTO & GUIDE"},en:{"Informatique":"COMPUTING","Gaming":"GAMING","IA & Actualité":"AI & NEWS","Matériel & PC":"HARDWARE & PC","Tuto & Guide":"TUTORIALS & GUIDES"}};
+        const categoryLabels={fr:{"Informatique":"INFORMATIQUE","Gaming":"GAMING","IA & Actualité":"IA & ACTUALITÉ","Matériel & PC":"MATÉRIEL & PC"},en:{"Informatique":"COMPUTING","Gaming":"GAMING","IA & Actualité":"AI & NEWS","Matériel & PC":"HARDWARE & PC"}};
         const categoryLabel=(categoryLabels[currentLang]||categoryLabels.fr)[article.category]||article.category;
         const visual=article.image?'<img class="article-cover" src="'+article.image+'" alt="'+(article.imageAlt||article.title)+'" loading="lazy"><span class="art-label">'+categoryLabel+' / '+article.type+'</span>':artwork+'<span class="art-label">'+categoryLabel+' / '+article.type+'</span>';
         const title=currentLang==="en"&&article.titleEn?article.titleEn:article.title;
