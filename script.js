@@ -87,66 +87,69 @@ if(yearNode) yearNode.textContent = new Date().getFullYear();
 
 // ===== Catalogue d'articles : source unique articles.json =====
 async function renderArticleCards(){
-  const containers = document.querySelectorAll("[data-articles-list], #articles[data-articles-home], #articles[data-articles-limit]");
-  if(!containers.length) return;
+  const containers=document.querySelectorAll("[data-articles-list], #articles[data-articles-home], #articles[data-articles-limit]");
+  if(!containers.length)return;
   try{
-    const response = await fetch("articles.json", {cache:"no-store"});
-    if(!response.ok) throw new Error("Catalogue indisponible");
-    const articles = await response.json();
-    // Les liens HTML statiques restent visibles : ils assurent une découverte des articles sans JavaScript.
-    // Compteur dynamique des articles par catégorie sur les cartes de l'accueil.
+    const response=await fetch("articles.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("Catalogue indisponible");
+    const articles=await response.json();
     document.querySelectorAll("[data-category-count]").forEach(counter=>{
-      const category = (counter.dataset.categoryCount || "").toLocaleLowerCase("fr");
-      const count = articles.filter(article => (article.category || "").toLocaleLowerCase("fr") === category).length;
-      const units = {fr:["article","articles"],en:["article","articles"]}[currentLang] || ["article","articles"];
-      counter.textContent = count + " " + (count === 1 ? units[0] : units[1]);
+      const category=(counter.dataset.categoryCount||"").toLocaleLowerCase("fr");
+      const count=articles.filter(article=>(article.category||"").toLocaleLowerCase("fr")===category).length;
+      counter.textContent=count+" "+(count===1?"article":"articles");
     });
+    const searchInput=document.getElementById("articleSearch");
+    const activeFilter=document.querySelector("[data-article-filter].is-active");
+    const selectedCategory=activeFilter&&activeFilter.dataset.articleFilter!=="all"?activeFilter.dataset.articleFilter:"";
+    const query=searchInput?searchInput.value.trim().toLocaleLowerCase(currentLang):"";
+    const params=new URLSearchParams(window.location.search);
+    const categoryFilter=(params.get("categorie")||"").toLocaleLowerCase("fr");
     containers.forEach(container=>{
-      const searchInput = document.getElementById("articleSearch");
-      const query = searchInput ? searchInput.value.trim().toLocaleLowerCase(currentLang) : "";
-       const params = new URLSearchParams(window.location.search);
-       const categoryFilter = (params.get("categorie") || "").toLocaleLowerCase("fr");
-      const filtered = articles.filter(article => (!categoryFilter || article.category.toLocaleLowerCase("fr") === categoryFilter) && [article.title, article.titleEn, article.description, article.descriptionEn, article.category, article.type].join(" ").toLocaleLowerCase(currentLang).includes(query));
-      const isHome = container.hasAttribute("data-articles-home");
-      const limit = Number(container.dataset.articlesLimit || 0);
-      let visible = filtered;
-      if(isHome){
-        // Accueil : les trois articles les plus récents, toutes catégories confondues.
-        visible = filtered.slice().sort((a,b) => { const dateOrder=(b.date || "").localeCompare(a.date || ""); if(dateOrder) return dateOrder; const priority=["anthropic-claude-entree-en-bourse.html","choisir-ecran-pc.html","gta-6-quelle-console-ps5-ps5-pro-xbox.html"]; const ai=priority.indexOf(a.url), bi=priority.indexOf(b.url); return (ai<0?99:ai)-(bi<0?99:bi); }).slice(0,3);
-      } else if(limit && !query) {
-        visible = filtered.slice(0,limit);
-      }
-      const status = document.getElementById("articleSearchStatus");
+      const isHome=container.hasAttribute("data-articles-home");
+      const limit=Number(container.dataset.articlesLimit||0);
+      let visible=articles.filter(article=>{
+        const category=(article.category||"").toLocaleLowerCase("fr");
+        const categoryMatch=(!categoryFilter||category===categoryFilter)&&(!selectedCategory||category===selectedCategory.toLocaleLowerCase("fr"));
+        const text=[article.title,article.titleEn,article.description,article.descriptionEn,article.category,article.type].join(" ").toLocaleLowerCase(currentLang);
+        return categoryMatch&&text.includes(query);
+      }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      if(isHome)visible=visible.slice(0,3);
+      else if(limit&&!query&&!selectedCategory)visible=visible.slice(0,limit);
+      const status=document.getElementById("articleSearchStatus");
       if(status){
-        const found={fr:["article trouvé","articles trouvés"],en:["article found","articles found"]}[currentLang] || ["article found","articles found"];
-        status.textContent = visible.length + " " + (visible.length === 1 ? found[0] : found[1]);
+        const found=currentLang==="en"?(visible.length===1?"article found":"articles found"):(visible.length===1?"article trouvé":"articles trouvés");
+        status.textContent=visible.length+" "+found;
       }
-      container.innerHTML = visible.length ? visible.map(article=>{
-        const visualClass = article.visual === "hardware" ? "art-chip" : article.visual === "software" ? "art-code" : "art-game";
-        const artwork = article.visual === "hardware"
-          ? '<div class="chip-lines"></div><div class="chip">CPU</div>'
-          : article.visual === "software"
-            ? '<div class="code-window"><span></span><span></span><span></span><pre>&lt;/&gt;<br>010101</pre></div>'
-            : '<div class="game-ring"></div><div class="game-cross">+</div>';
-        const href = article.url;
+      container.innerHTML=visible.length?visible.map(article=>{
+        const visualClass=article.visual==="hardware"?"art-chip":article.visual==="software"?"art-code":"art-game";
+        const artwork=article.visual==="hardware"?'<div class="chip-lines"></div><div class="chip">CPU</div>':article.visual==="software"?'<div class="code-window"><span></span><span></span><span></span><pre>&lt;/&gt;<br>010101</pre></div>':'<div class="game-ring"></div><div class="game-cross">+</div>';
         const categoryLabels={fr:{"Informatique":"INFORMATIQUE","Gaming":"GAMING","IA & Actualité":"IA & ACTUALITÉ","Matériel & PC":"MATÉRIEL & PC","Tuto & Guide":"TUTO & GUIDE"},en:{"Informatique":"COMPUTING","Gaming":"GAMING","IA & Actualité":"AI & NEWS","Matériel & PC":"HARDWARE & PC","Tuto & Guide":"TUTORIALS & GUIDES"}};
         const categoryLabel=(categoryLabels[currentLang]||categoryLabels.fr)[article.category]||article.category;
-        const visual = article.image ? '<img class="article-cover" src="'+article.image+'" alt="'+(article.imageAlt || article.title)+'" loading="lazy">'+'<span class="art-label">'+categoryLabel+' / '+article.type+'</span>' : artwork+'<span class="art-label">'+categoryLabel+' / '+article.type+'</span>';
-         const highlightClass=(href.includes('gta-6-quelle-console')||href.includes('anthropic-claude'))?' is-highlighted':'';
-        return '<article class="feature-card'+highlightClass+'"><a class="article-card-link" href="'+href+'"><div class="feature-art '+visualClass+'">'+visual+'</div><div class="article-info"><div class="article-meta"><span>'+categoryLabel+'</span><span>•</span><span>'+article.minutes+' MIN</span></div><h3>'+(currentLang==="en"&&article.titleEn?article.titleEn:article.title)+'</h3><p>'+(currentLang==="en"&&article.descriptionEn?article.descriptionEn:article.description)+'</p><span class="article-link">'+(currentLang==="en"?"Read article":"Lire l’article")+' ↗</span></div></a></article>';
-      }).join("") : '<p class="catalogue-error">'+({fr:"Aucun article ne correspond à cette recherche. Essaie un autre mot-clé.",en:"No articles match this search. Try another keyword.",es:"Ningún artículo coincide con esta búsqueda. Prueba otra palabra clave.",de:"Keine Artikel entsprechen dieser Suche. Versuche ein anderes Stichwort."}[currentLang]||"Aucun article ne correspond à cette recherche.")+'</p>';
+        const visual=article.image?'<img class="article-cover" src="'+article.image+'" alt="'+(article.imageAlt||article.title)+'" loading="lazy"><span class="art-label">'+categoryLabel+' / '+article.type+'</span>':artwork+'<span class="art-label">'+categoryLabel+' / '+article.type+'</span>';
+        const title=currentLang==="en"&&article.titleEn?article.titleEn:article.title;
+        const description=currentLang==="en"&&article.descriptionEn?article.descriptionEn:article.description;
+        const date=article.date?new Intl.DateTimeFormat(currentLang==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",year:"numeric"}).format(new Date(article.date+"T12:00:00")):"";
+        return '<article class="feature-card"><a class="article-card-link" href="'+article.url+'"><div class="feature-art '+visualClass+'">'+visual+'</div><div class="article-info"><div class="article-meta"><span>'+categoryLabel+'</span><span>•</span><span>'+date+'</span><span>•</span><span>'+article.minutes+' MIN</span></div><h3>'+title+'</h3><p>'+description+'</p><span class="article-link">'+(currentLang==="en"?"Read article":"Lire l’article")+' ↗</span></div></a></article>';
+      }).join(""):'<p class="catalogue-error">'+(currentLang==="en"?"No article matches these filters. Try another topic.":"Aucun article ne correspond à ces filtres. Essaie un autre sujet.")+'</p>';
     });
-    const searchInput = document.getElementById("articleSearch");
-    if(searchInput && !searchInput.dataset.bound){
-      searchInput.dataset.bound = "true";
-      searchInput.addEventListener("input", () => renderArticleCards());
-    }
+    if(searchInput&&!searchInput.dataset.bound){searchInput.dataset.bound="true";searchInput.addEventListener("input",renderArticleCards);}
+    document.querySelectorAll("[data-article-filter]").forEach(button=>{
+      if(button.dataset.bound)return;
+      button.dataset.bound="true";
+      button.addEventListener("click",()=>{
+        document.querySelectorAll("[data-article-filter]").forEach(item=>{
+          const active=item===button;
+          item.classList.toggle("is-active",active);
+          item.setAttribute("aria-pressed",String(active));
+        });
+        renderArticleCards();
+      });
+    });
   }catch(error){
-    containers.forEach(container=>container.innerHTML='<p class="catalogue-error">'+({fr:"Les articles ne sont pas disponibles pour le moment. Réessaie dans quelques instants.",en:"Articles are temporarily unavailable. Please try again shortly."}[currentLang]||"Articles indisponibles.")+'</p>');
+    containers.forEach(container=>container.innerHTML='<p class="catalogue-error">Les articles ne sont pas disponibles pour le moment. Réessaie dans quelques instants.</p>');
   }
 }
 renderArticleCards();
-
 
 // Le lien d'avis est intégré au pied de page, avec les mentions légales.
 (function addFooterFeedbackLink(){
