@@ -71,12 +71,13 @@ function setMenu(open){
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.textContent = open ? "✕" : "☰";
   menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  if(!open) nav.querySelectorAll("details[open]").forEach(item=>{item.open=false;});
 }
 if(menuToggle && nav){
   menuToggle.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
   nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){const wasOpen=!!(nav&&nav.classList.contains("open"));setMenu(false);if(wasOpen&&menuToggle)menuToggle.focus();} });
 document.addEventListener("click",e=>{
   if(nav && menuToggle && nav.classList.contains("open") && !nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
 });
