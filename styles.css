@@ -581,3 +581,29 @@ html[data-theme="light"] .footer-bottom{color:#40566b}
 .footer-socials .social-icon-instagram{color:#c13584}
 html[data-theme="light"] .footer-socials a:has(.social-icon-youtube) span,
 html[data-theme="light"] .footer-socials a:has(.social-icon-instagram) span{color:inherit}
+
+
+/* ===== Correctif contraste clair : textes éditoriaux sur surfaces claires ===== */
+/* Ces contenus sont sur des cartes/panneaux clairs : ils doivent rester foncés. */
+html[data-theme="light"] .article-info p,
+html[data-theme="light"] .split-callout p,
+html[data-theme="light"] .recommendations-note p,
+html[data-theme="light"] .hero-intro,
+html[data-theme="light"] .recommendations-hero .hero-intro,
+html[data-theme="light"] .newsletter-inner p,
+html[data-theme="light"] .demo-note,
+html[data-theme="light"] .article-card-link .article-info p{
+  color:#344b60!important;
+}
+html[data-theme="light"] .article-info .article-link,
+html[data-theme="light"] .split-callout .button-outline,
+html[data-theme="light"] .recommendations-note .button-outline{
+  color:#006f98!important;
+}
+html[data-theme="light"] .article-info .article-meta{
+  color:#386f91!important;
+}
+html[data-theme="light"] .split-callout,
+html[data-theme="light"] .recommendations-note{
+  color:#142638;
+}
