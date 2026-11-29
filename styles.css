@@ -534,3 +534,50 @@ html[data-theme="light"] .theme-switch{
   outline:none
 }
 .theme-switch:hover{border-color:var(--accent)!important}
+
+
+/* ===== Lisibilité renforcée du thème clair ===== */
+html[data-theme="light"]{
+  --bg:#e5ebf1;--panel:#edf2f6;--panel2:#dce5ed;
+  --line:#b8c6d3;--text:#142638;--muted:#40566b;--accent:#007da8;
+}
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .topic-card-copy h3,
+html[data-theme="light"] .article-info h3,
+html[data-theme="light"] .footer-top p,
+html[data-theme="light"] .footer-links,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .footer-socials a,
+html[data-theme="light"] .text-link,
+html[data-theme="light"] .view-all,
+html[data-theme="light"] .main-nav{color:#263e53}
+html[data-theme="light"] .topic-card-copy p,
+html[data-theme="light"] .topic-card-photo .topic-count,
+html[data-theme="light"] .article-info p,
+html[data-theme="light"] .archive-search-status,
+html[data-theme="light"] .newsletter-inner p,
+html[data-theme="light"] .split-callout p{color:#dce7f0}
+html[data-theme="light"] .topic-card-photo:after{
+  background:linear-gradient(180deg,rgba(8,19,31,.18) 0%,rgba(8,19,31,.78) 58%,rgba(8,19,31,.96) 100%)
+}
+html[data-theme="light"] .topic-card-copy h3{color:#f4f8fc}
+html[data-theme="light"] .topic-card-copy p{color:#dce7f0}
+html[data-theme="light"] .topic-card-photo .topic-count{color:#b9e5f7}
+html[data-theme="light"] .topic-number{color:#d4e5f1}
+html[data-theme="light"] .button-outline{
+  color:#18364d;border-color:#58758d;background:rgba(255,255,255,.18)
+}
+html[data-theme="light"] .button-outline:hover{color:#006f98;border-color:#007da8}
+html[data-theme="light"] .button-primary{color:#fff;background:#087fa8}
+html[data-theme="light"] .newsletter-section{background:#d5e0e9}
+html[data-theme="light"] .newsletter-inner .eyebrow{color:#40566b}
+html[data-theme="light"] .footer-socials a span{color:inherit}
+html[data-theme="light"] .footer-socials .social-arrow{color:#007da8}
+html[data-theme="light"] .footer-bottom{color:#40566b}
+/* Couleurs officielles des réseaux sociaux */
+.footer-socials .social-icon-youtube{color:#ff0033}
+.footer-socials a:has(.social-icon-youtube) span{color:#ff0033}
+.footer-socials a:has(.social-icon-instagram) span{color:#c13584}
+.footer-socials .social-icon-instagram{color:#c13584}
+html[data-theme="light"] .footer-socials a:has(.social-icon-youtube) span,
+html[data-theme="light"] .footer-socials a:has(.social-icon-instagram) span{color:inherit}
