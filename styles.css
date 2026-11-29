@@ -828,3 +828,26 @@ html[data-theme="light"] .gta-menu-steps small,html[data-theme="light"] .gta-men
  .gta-menu-steps>div{padding:12px}
  .gta-menu-steps strong{font-size:13px}
 }
+
+/* ===== Page de soutien ZeoxOne ===== */
+.support-page{max-width:900px;padding:70px 0 90px}
+.support-page>h1{font-size:clamp(42px,6vw,62px);margin:18px 0}
+.support-page>h2{font-size:clamp(25px,3vw,32px);margin:42px 0 18px}
+.support-status{margin:34px 0;padding:27px;border:1px solid #31516a;border-radius:14px;background:linear-gradient(130deg,#14283a,#101a26)}
+.support-status-label{display:inline-block;margin-bottom:10px;color:#81d1f4;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.support-status h2{margin:0 0 12px;color:#f3f8fc;font:700 25px/1.25 var(--display)}
+.support-status p{max-width:720px;margin:0;color:#c0cfdd;font-size:15px;line-height:1.8}
+.support-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.support-actions article{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.support-actions article>span{color:var(--accent);font:700 11px var(--display)}
+.support-actions h3{margin:14px 0 8px;font-size:18px}
+.support-actions p{min-height:82px;color:var(--muted);font-size:13px;line-height:1.7}
+.support-actions a{color:var(--accent);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.support-transparency{max-width:760px;margin:30px 0;color:var(--muted);font-size:13px;line-height:1.8}
+html[data-theme="light"] .support-status{background:linear-gradient(130deg,#e4f0f7,#f3f7fa);border-color:#b9d1e0}
+html[data-theme="light"] .support-status h2{color:#172e42}
+html[data-theme="light"] .support-status p{color:#38536a}
+html[data-theme="light"] .support-actions article{background:#fff;border-color:#d4dee6}
+html[data-theme="light"] .support-actions h3{color:#172e42}
+html[data-theme="light"] .support-actions p,html[data-theme="light"] .support-transparency{color:#4e6478}
+@media(max-width:700px){.support-page{padding:45px 0 65px}.support-status{padding:20px}.support-status h2{font-size:22px}.support-actions{grid-template-columns:1fr}.support-actions p{min-height:0}}
