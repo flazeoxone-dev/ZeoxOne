@@ -396,3 +396,23 @@ document.addEventListener("click",event=>{
     if(related)article.insertBefore(box,related);else article.appendChild(box);
   }
 })();
+
+
+/* Lien permanent vers la page de soutien, y compris dans les archives et articles. */
+(function(){
+  const footer=document.querySelector(".site-footer");
+  if(!footer)return;
+  let links=footer.querySelector(".footer-links");
+  if(!links){
+    links=document.createElement("div");
+    links.className="footer-links";
+    const bottom=footer.querySelector(".footer-bottom");
+    (bottom||footer).appendChild(links);
+  }
+  if(!links.querySelector('a[href$="soutenir.html"]')){
+    const link=document.createElement("a");
+    link.href=location.pathname.indexOf("/articles/")!==-1?"../soutenir.html":"soutenir.html";
+    link.textContent=document.documentElement.lang==="en"?"Support ZeoxOne":"Soutenir ZeoxOne";
+    links.insertBefore(link,links.firstChild);
+  }
+})();
