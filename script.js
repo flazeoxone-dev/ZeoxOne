@@ -409,7 +409,7 @@ document.addEventListener("click",event=>{
     const bottom=footer.querySelector(".footer-bottom");
     (bottom||footer).appendChild(links);
   }
-  if(!links.querySelector('a[href$="soutenir.html"]')){
+  if(location.pathname.indexOf("soutenir.html")===-1 && !links.querySelector('a[href$="soutenir.html"]')){
     const link=document.createElement("a");
     link.href=location.pathname.indexOf("/articles/")!==-1?"../soutenir.html":"soutenir.html";
     link.textContent=document.documentElement.lang==="en"?"Support ZeoxOne":"Soutenir ZeoxOne";
