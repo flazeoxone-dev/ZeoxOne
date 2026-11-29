@@ -330,3 +330,69 @@ document.addEventListener("click",event=>{
     }
   }
 })();
+
+
+/* ===== Outils de lecture des articles ===== */
+(function(){
+  const article=document.querySelector("main.article");
+  if(!article)return;
+  const lang=document.documentElement.lang==="en"?"en":"fr";
+  const headings=Array.from(article.querySelectorAll("h2")).filter(h=>{
+    const label=(h.getAttribute("data-locale-fr")||h.textContent||"").trim().toLowerCase();
+    return !/^(sources|à lire aussi|sources utiles|documentation des technologies|sites officiels)/i.test(label);
+  });
+  const slug=s=>String(s||"section").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,64)||"section";
+  if(headings.length>=3&&!article.querySelector(".article-toc")){
+    const toc=document.createElement("nav");
+    toc.className="article-toc";
+    toc.setAttribute("aria-label",lang==="en"?"In this guide":"Dans ce guide");
+    const title=document.createElement("p");
+    title.className="article-toc-title";
+    title.textContent=lang==="en"?"In this guide":"Dans ce guide";
+    const list=document.createElement("ol");
+    headings.forEach((h,i)=>{
+      if(!h.id)h.id=slug(h.getAttribute("data-locale-fr")||h.textContent)+"-"+(i+1);
+      const li=document.createElement("li"),a=document.createElement("a");
+      a.href="#"+h.id;
+      a.textContent=(h.getAttribute(lang==="en"?"data-locale-en":"data-locale-fr")||h.textContent).trim();
+      li.appendChild(a);list.appendChild(li);
+    });
+    toc.append(title,list);
+    const first=headings[0];
+    first.parentNode.insertBefore(toc,first);
+  }
+  const byline=article.querySelector(".byline");
+  if(byline&&!byline.querySelector(".article-reading-time")){
+    const words=(article.innerText||"").trim().split(/\s+/).filter(Boolean).length;
+    const minutes=Math.max(2,Math.ceil(words/210));
+    const time=document.createElement("span");
+    time.className="article-reading-time";
+    time.textContent=lang==="en"?"· "+minutes+" min read":"· "+minutes+" min de lecture";
+    byline.appendChild(time);
+  }
+  if(!document.querySelector(".article-reading-progress")){
+    const progress=document.createElement("div");
+    progress.className="article-reading-progress";
+    progress.setAttribute("aria-hidden","true");
+    progress.innerHTML="<span></span>";
+    document.body.appendChild(progress);
+    const fill=progress.firstElementChild;
+    const update=()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      const ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+      fill.style.width=(ratio*100)+"%";
+    };
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    update();
+  }
+  if(!article.querySelector(".article-support")){
+    const box=document.createElement("section");
+    box.className="article-support";
+    box.innerHTML=lang==="en"
+      ?'<p class="article-support-kicker">Independent project</p><h2>Support ZeoxOne</h2><p>ZeoxOne is built independently. Sharing a guide or sending a correction already helps. Financial support will be opened later through a suitable arrangement managed with a responsible adult.</p><a class="button button-outline" href="../soutenir.html">How to support the project ↗</a>'
+      :'<p class="article-support-kicker">Projet indépendant</p><h2>Soutenir ZeoxOne</h2><p>ZeoxOne est développé en solo. Partager un guide ou signaler une erreur aide déjà concrètement. Le soutien financier sera ouvert plus tard, avec un dispositif adapté et géré avec un adulte responsable.</p><a class="button button-outline" href="../soutenir.html">Découvrir comment aider ↗</a>';
+    const related=Array.from(article.querySelectorAll("h2")).find(h=>/à lire aussi|read next/i.test(h.textContent));
+    if(related)article.insertBefore(box,related);else article.appendChild(box);
+  }
+})();
