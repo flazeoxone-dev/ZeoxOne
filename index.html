@@ -24,7 +24,7 @@
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <header class="site-header">
-  <a class="brand brand-wordmark" href="#main" aria-label="ZeoxOne accueil"><span>ZeoxOne</span><i aria-hidden="true">.</i></a>
+  <a class="brand" href="#main" aria-label="ZeoxOne accueil"><img src="assets/favicon.svg" alt="Logo ZeoxOne" class="site-logo" width="34" height="34"><span>ZeoxOne<span class="brand-dot">.</span></span></a>
   <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-controls="mainNav" aria-expanded="false">☰</button>
   <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
    <details class="nav-dropdown">
@@ -73,17 +73,19 @@
         </div>
         <div class="hero-meta"><span class="meta-dot"></span><span data-i18n="heroMeta">INDÉPENDANT. CURIEUX. TOURNÉ VERS DEMAIN.</span></div>
       </div>
-      <div class="hero-visual hero-editorial-panel" aria-label="Présentation du média ZeoxOne">
-        <div class="editorial-panel-top"><span data-locale-fr="LE MÉDIA INDÉPENDANT" data-locale-en="THE INDEPENDENT MEDIA">LE MÉDIA INDÉPENDANT</span><span>ÉDITION 01</span></div>
-        <div class="editorial-panel-main">
-          <span class="editorial-index">Z / 01</span>
-          <p data-locale-fr="Comprendre la technologie, au-delà des tendances." data-locale-en="Understanding technology beyond the trends.">Comprendre la technologie, au-delà des tendances.</p>
-        </div>
-        <div class="editorial-panel-bottom">
-          <span>TECHNOLOGIE</span><span>INFORMATIQUE</span><span>GAMING</span>
+      <div class="hero-visual hero-editorial-visual">
+        <img class="hero-editorial-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=88" alt="Détail d'une carte électronique et de ses composants" fetchpriority="high">
+        <div class="hero-editorial-shade"></div>
+        <div class="hero-editorial-top"><span class="hero-editorial-kicker" data-i18n="heroVisualKicker">LE MÉDIA TECHNOLOGIQUE INDÉPENDANT</span><span class="hero-editorial-index">ZEOXONE / 01</span></div>
+        <div class="hero-editorial-bottom">
+          <span class="hero-editorial-label" data-i18n="heroVisualTag">DÉCRYPTER LE NUMÉRIQUE</span>
+          <strong data-i18n-html="heroVisualTitle">L’essentiel de la tech.<br>Sans le bruit.</strong>
+          <span class="hero-editorial-caption" data-i18n="heroVisualCaption">Actualité · Guides · Analyses</span>
         </div>
       </div>
     </section>
+
+    <section class="ticker" aria-label="Thèmes"><div class="ticker-track"><span>TECHNOLOGY</span><b>✳</b><span>HARDWARE</span><b>✳</b><span>GAMING</span><b>✳</b><span>AI &amp; NEWS</span><b>✳</b><span>SOFTWARE</span><b>✳</b><span>TECHNOLOGY</span><b>✳</b><span>HARDWARE</span><b>✳</b><span>GAMING</span><b>✳</b><span>AI &amp; NEWS</span><b>✳</b><span>SOFTWARE</span><b>✳</b></div></section>
 
     <section class="section wrap" id="latest">
       <div class="section-heading"><div><h2 data-i18n-html="latestTitle">Le radar <span>ZeoxOne.</span></h2></div><a class="view-all" href="articles.html" data-i18n="viewAll">Tous les articles ↗</a></div>
@@ -116,7 +118,8 @@
     
     <section class="shop-showcase wrap" id="shop">
       <div class="shop-showcase-copy">
-        <div class="shop-showcase-brand shop-showcase-wordmark">
+        <div class="shop-showcase-brand">
+          <img src="shop/assets/zeoxone-shop-logo.svg" alt="Logo ZeoxOne Shop" width="58" height="58" loading="lazy">
           <div><span class="eyebrow"><span class="eyebrow-line"></span> ZEOXONE SHOP</span><span class="shop-showcase-kicker">GAMING · INFORMATIQUE · SETUP</span></div>
         </div>
         <h2>Le bon équipement.<br><span>Le bon choix.</span></h2>
