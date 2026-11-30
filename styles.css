@@ -1017,3 +1017,25 @@ html[data-theme="dark"] footer{background:#0b1119!important;color:#c5d0dc!import
 html[data-theme="dark"] .footer a,
 html[data-theme="dark"] footer a{color:#b9d8ea!important}
 html[data-theme="dark"] .feedback-float{background:#172536!important;color:#edf3f8!important;border-color:#3b4c60!important}
+
+
+/* Dark mode audit patch: remove residual light surfaces and strengthen text contrast */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1119;--surface:#111b26;--surface-2:#172433;--text:#edf3f8;--muted:#c0ccd8;--line:#2c3d50}
+html[data-theme="dark"] body,html[data-theme="dark"] main,html[data-theme="dark"] .page,html[data-theme="dark"] .content,html[data-theme="dark"] .site-main{background-color:#0b1119!important;color:#edf3f8!important}
+html[data-theme="dark"] main>section:not(.hero):not(.hero-visual),html[data-theme="dark"] .topics-section,html[data-theme="dark"] .recommendations-band,html[data-theme="dark"] .newsletter-section,html[data-theme="dark"] .archive-section,html[data-theme="dark"] .article-section,html[data-theme="dark"] .support-section{background-color:#0e1721!important;color:#edf3f8!important}
+html[data-theme="dark"] .site-header,html[data-theme="dark"] .main-nav,html[data-theme="dark"] .nav-dropdown-menu,html[data-theme="dark"] .feature-card,html[data-theme="dark"] .topic-card,html[data-theme="dark"] .recommendation-card,html[data-theme="dark"] .article-visual,html[data-theme="dark"] .shop-showcase,html[data-theme="dark"] .feedback-form,html[data-theme="dark"] .archive-toolbar,html[data-theme="dark"] .archive-search,html[data-theme="dark"] .archive-filter,html[data-theme="dark"] .feedback-form select,html[data-theme="dark"] .feedback-form textarea,html[data-theme="dark"] .support-actions article,html[data-theme="dark"] .gta-menu-steps>div,html[data-theme="dark"] .support-status,html[data-theme="dark"] .article .article-toc,html[data-theme="dark"] .article .callout,html[data-theme="dark"] .article-support,html[data-theme="dark"] .disclosure-panel,html[data-theme="dark"] .callout,html[data-theme="dark"] .split-callout{background-color:#151f2b!important;color:#edf3f8!important;border-color:#34485d!important}
+html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] label,html[data-theme="dark"] small,html[data-theme="dark"] .muted,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-meta,html[data-theme="dark"] .article-info,html[data-theme="dark"] .feature-card p,html[data-theme="dark"] .topic-card p,html[data-theme="dark"] .recommendation-card p,html[data-theme="dark"] .hero-intro,html[data-theme="dark"] .section-heading p,html[data-theme="dark"] .newsletter-inner p{color:#c3cfdb!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .feature-card h3,html[data-theme="dark"] .topic-card h3,html[data-theme="dark"] .recommendation-card h3,html[data-theme="dark"] .article h1,html[data-theme="dark"] .article h2,html[data-theme="dark"] .article h3{color:#f4f7fb!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select,html[data-theme="dark"] option{color:#f1f5f9!important;background-color:#111b26!important;border-color:#40546a!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#aab8c7!important;opacity:1}
+html[data-theme="dark"] .button-outline,html[data-theme="dark"] .article-home-link,html[data-theme="dark"] .article-top-button,html[data-theme="dark"] .locale-switcher button,html[data-theme="dark"] .archive-filter{color:#e7f0f7!important;background-color:#172433!important;border-color:#52677d!important}
+html[data-theme="dark"] .button-primary,html[data-theme="dark"] .archive-filter.is-active{color:#fff!important;background:#087fa8!important;border-color:#159bc7!important}
+html[data-theme="dark"] .site-header a,html[data-theme="dark"] .main-nav a,html[data-theme="dark"] footer a,html[data-theme="dark"] .article a{color:#8bd8f5}
+html[data-theme="dark"] .theme-switch{color:#f0f6fb!important;background:#172433!important;border-color:#52677d!important}
+html[data-theme="dark"] .article table,html[data-theme="dark"] .article th,html[data-theme="dark"] .article td{color:#eaf1f7!important;border-color:#3a4d61!important}
+html[data-theme="dark"] .article th{background:#1b2b3b!important}
+html[data-theme="dark"] .article td{background:#121d28!important}
+html[data-theme="dark"] .article blockquote{background:#172433!important;color:#e5edf5!important;border-left-color:#27a6d4!important}
+html[data-theme="dark"] .article code,html[data-theme="dark"] .article pre{background:#0b141e!important;color:#e5edf5!important;border-color:#34485d!important}
+html[data-theme="dark"] .article-brand-mark{background:#111b26ed!important;color:#f5f8fb!important;border-color:#52677d!important}
+html[data-theme="dark"] .hero-visual.hero-brand-visual{background:radial-gradient(ellipse at 50% 46%,#1b2a3a 0%,#111923 62%,#0b1119 100%)!important}
