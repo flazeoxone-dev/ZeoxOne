@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 270 900 620" role="img" aria-labelledby="title">
+<title id="title">Logo Z1 de ZeoxOne</title>
+<defs>
+<linearGradient id="zTop" x1="20%" y1="20%" x2="80%" y2="90%"><stop stop-color="#fff"/><stop offset="65%" stop-color="#eef3f8"/><stop offset="100%" stop-color="#c5d0dc"/></linearGradient>
+<linearGradient id="zBlue" x1="0%" y1="70%" x2="100%" y2="30%"><stop stop-color="#00bde9"/><stop offset="55%" stop-color="#19d8f4"/><stop offset="100%" stop-color="#fff"/></linearGradient>
+<linearGradient id="one" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#16e8f4"/><stop offset="100%" stop-color="#008fe8"/></linearGradient>
+</defs>
+<polygon points="848,359 321,360 177,503 289,452 622,450 151,855 291,854" fill="url(#zTop)"/>
+<polygon points="749,526 722,533 334,853 676,849 799,740 521,741" fill="url(#zBlue)"/>
+<polygon points="1010,369 925,369 765,493 880,495 807,849 915,849" fill="url(#one)"/>
+</svg>
