@@ -927,3 +927,8 @@ html[data-theme="light"] .button-primary:hover,html[data-theme="light"] .article
 .hero-brand-bottom{border-top:1px solid rgba(23,59,104,.13);padding-top:14px;font-size:8px;letter-spacing:1.1px}
 @media(max-width:760px){.hero-visual.hero-brand-visual{min-height:310px;aspect-ratio:1.42/1}.hero-brand-logo{width:min(74%,300px);max-height:150px}.hero-brand-bottom{font-size:7px;letter-spacing:.7px}}
 @media(max-width:420px){.hero-visual.hero-brand-visual{min-height:285px;aspect-ratio:1.18/1;padding:17px}.hero-brand-top,.hero-brand-bottom{font-size:7px;letter-spacing:.7px}.hero-brand-logo{width:82%;max-height:135px}.hero-brand-wordmark{font-size:29px}}
+
+/* Integrated horizontal ZeoxOne image lockup */
+.hero-brand-lockup{width:100%;padding:28px 8px}
+.hero-brand-lockup-image{display:block;width:min(100%,520px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(20,35,55,.10))}
+.hero-brand-lockup p{margin-top:22px}
