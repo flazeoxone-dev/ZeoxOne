@@ -1,9 +1,9 @@
 [
   {
-    "title": "Claude gratuit : 10 fonctions méconnues à exploiter",
-    "titleEn": "Claude Free: 10 lesser-known features to get the most out of it",
-    "description": "Projets, compétences, recherche web, Artifacts, fichiers, mémoire et mode vocal : découvrez comment exploiter Claude gratuitement et économiser vos limites.",
-    "descriptionEn": "Projects, Skills, web search, Artifacts, file creation, memory and voice mode: learn how to get more from Claude Free while making your usage last.",
+    "title": "Claude gratuit : les fonctions utiles à connaître",
+    "titleEn": "Claude Free: useful features worth knowing",
+    "description": "Projets, recherche web, fichiers, Artifacts et mémoire : découvrez les fonctions disponibles dans Claude et les limites à connaître avec l’offre gratuite.",
+    "descriptionEn": "Projects, web search, files, Artifacts and memory: explore Claude's available features and understand the limits of the free plan.",
     "category": "IA & Actualité",
     "type": "GUIDE",
     "minutes": 9,
@@ -14,10 +14,10 @@
     "imageAlt": "Illustration d'un univers numérique et de l'intelligence artificielle"
   },
   {
-    "title": "GTA VI : bien régler le jeu et son interface pour débuter",
-    "titleEn": "GTA VI: configure the game and interface before you start",
-    "description": "Un tutoriel sans spoiler pour découvrir les paramètres, améliorer la lisibilité, régler les sous-titres, l'audio et le confort de caméra.",
-    "descriptionEn": "A spoiler-free tutorial covering settings, readability, subtitles, audio and camera comfort.",
+    "title": "GTA VI : régler l’interface et les options de confort",
+    "titleEn": "GTA VI: adjust the interface and comfort settings",
+    "description": "Un guide sans spoiler pour repérer les réglages d’interface, de sous-titres, d’audio et de caméra, avec des conseils de confort à vérifier dans le jeu.",
+    "descriptionEn": "A spoiler-free guide to interface, subtitle, audio and camera settings, with comfort options to review in the game.",
     "category": "Gaming",
     "type": "TUTO",
     "minutes": 6,
@@ -28,8 +28,8 @@
     "imageAlt": "Installation de jeu vidéo, visuel illustratif et non capture de GTA VI"
   },
   {
-    "title": "Comment choisir son écran PC : le guide simple pour ne pas se tromper",
-    "description": "Taille, résolution, dalle IPS ou OLED, fréquence, VRR et connectique : les critères essentiels pour choisir un écran PC adapté à ton usage.",
+    "title": "Choisir un écran PC : les critères qui comptent vraiment",
+    "description": "Taille, définition, dalle IPS ou OLED, fréquence et connectique : les critères à comparer pour trouver un écran adapté à votre usage et à votre budget.",
     "category": "Matériel & PC",
     "type": "GUIDE",
     "minutes": 7,
@@ -38,12 +38,12 @@
     "visual": "hardware",
     "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=85",
     "imageAlt": "Écran PC ultralarge dans un espace de travail épuré",
-    "titleEn": "How to choose a PC monitor: a straightforward guide",
-    "descriptionEn": "Size, resolution, IPS or OLED panels, refresh rate, VRR and connectivity: the key criteria for choosing a monitor that fits your needs."
+    "titleEn": "Choosing a PC monitor: what really matters",
+    "descriptionEn": "Size, resolution, IPS or OLED panel, refresh rate and connectivity: the key points to compare when choosing a monitor for your needs and budget."
   },
   {
-    "title": "Claude en Bourse : pourquoi l'entreprise derrière l'IA Anthropic fait autant parler d'elle ?",
-    "description": "Anthropic, l'entreprise derrière Claude, est entrée au Nasdaq en novembre 2026. IPO, symbole ANT, montants levés et premières fluctuations expliqués simplement.",
+    "title": "Anthropic et la Bourse : comprendre les enjeux autour de Claude",
+    "description": "Pourquoi Anthropic attire l’attention du secteur technologique et des marchés : repères pour comprendre les annonces, les chiffres et les informations à vérifier.",
     "category": "IA & Actualité",
     "type": "ACTUALITÉ",
     "minutes": 6,
@@ -52,12 +52,12 @@
     "visual": "software",
     "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",
     "imageAlt": "Écran présentant des données financières et des graphiques de marché",
-    "titleEn": "Claude and the stock market: why is AI company Anthropic making headlines?",
-    "descriptionEn": "Anthropic, the company behind Claude, began trading on the Nasdaq in November 2026. Understand the IPO, ticker ANT, funds raised and early market movements."
+    "titleEn": "Anthropic and the stock market: understanding the story behind Claude",
+    "descriptionEn": "Why Anthropic draws attention across the tech industry and financial markets, and how to assess announcements, figures and claims."
   },
   {
-    "title": "GTA 6 : quelle console choisir pour y jouer ?",
-    "description": "PS5, PS5 Pro ou Xbox Series X|S : compare les prix, les différences et la disponibilité pour choisir la console adaptée à ton budget avant GTA VI.",
+    "title": "GTA 6 : quelle console choisir entre PS5 et Xbox ?",
+    "description": "PS5, PS5 Pro ou Xbox Series X|S : comparez les différences, le budget et les critères à vérifier avant de choisir une console pour GTA 6.",
     "category": "Gaming",
     "type": "GUIDE",
     "minutes": 9,
@@ -66,12 +66,12 @@
     "visual": "gaming",
     "image": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=85",
     "imageAlt": "Console de jeu et manette installées dans un espace de divertissement",
-    "titleEn": "GTA 6: which console should you choose?",
-    "descriptionEn": "PS5, PS5 Pro or Xbox Series X|S? Compare prices, key differences and availability to find the right console for your budget before playing GTA VI."
+    "titleEn": "GTA 6: choosing between PS5 and Xbox",
+    "descriptionEn": "PS5, PS5 Pro or Xbox Series X|S: compare the differences, budget and key points to check before choosing a console for GTA 6."
   },
   {
-    "title": "Comment choisir les composants de son premier PC ?",
-    "description": "Processeur, carte mère, RAM, carte graphique et alimentation : les bases pour choisir les composants de son premier PC.",
+    "title": "Monter son premier PC : comprendre les composants essentiels",
+    "description": "Processeur, carte mère, mémoire vive, carte graphique et alimentation : comprenez le rôle de chaque pièce et les compatibilités à vérifier.",
     "category": "Matériel & PC",
     "type": "GUIDE",
     "minutes": 6,
@@ -80,12 +80,12 @@
     "visual": "hardware",
     "image": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=85",
     "imageAlt": "Composants internes d'un PC de bureau",
-    "titleEn": "How to choose the components for your first PC",
-    "descriptionEn": "Processor, motherboard, RAM, graphics card and power supply: the basics for choosing the parts for your first PC."
+    "titleEn": "Building your first PC: understanding the essential components",
+    "descriptionEn": "CPU, motherboard, memory, graphics card and power supply: understand what each part does and which compatibility checks matter."
   },
   {
-    "title": "Les outils gratuits à connaître sur Windows",
-    "description": "Une sélection d'utilitaires pratiques pour améliorer son environnement de travail sous Windows.",
+    "title": "Windows : les outils gratuits qui facilitent le quotidien",
+    "description": "Une sélection d’outils gratuits pour rechercher des fichiers, gérer les archives, organiser les fenêtres et mieux utiliser Windows au quotidien.",
     "category": "Informatique",
     "type": "GUIDE",
     "minutes": 4,
@@ -94,12 +94,12 @@
     "visual": "software",
     "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
     "imageAlt": "Espace de travail numérique avec ordinateur portable",
-    "titleEn": "Free Windows tools worth knowing",
-    "descriptionEn": "A selection of useful free tools for improving your Windows workflow."
+    "titleEn": "Windows: free tools that make everyday tasks easier",
+    "descriptionEn": "A selection of free tools for finding files, managing archives, arranging windows and making everyday Windows tasks easier."
   },
   {
-    "title": "Comment évoluent les performances des jeux PC ?",
-    "description": "FPS, résolution et technologies d'upscaling : comprendre ce qui change vraiment l'expérience.",
+    "title": "Performances PC en jeu : comprendre les FPS et l’upscaling",
+    "description": "FPS, fluidité, résolution, latence et upscaling : les notions essentielles pour comprendre les performances d’un jeu sur PC.",
     "category": "Gaming",
     "type": "DOSSIER",
     "minutes": 5,
@@ -108,7 +108,7 @@
     "visual": "gaming",
     "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85",
     "imageAlt": "Installation gaming avec écran et périphériques, illustration des performances PC",
-    "titleEn": "How are PC gaming performance technologies evolving?",
-    "descriptionEn": "FPS, resolution and upscaling technologies: understand what really changes the gaming experience."
+    "titleEn": "PC gaming performance: understanding FPS and upscaling",
+    "descriptionEn": "FPS, frame pacing, resolution, latency and upscaling: the essentials for understanding how PC games perform."
   }
 ]
