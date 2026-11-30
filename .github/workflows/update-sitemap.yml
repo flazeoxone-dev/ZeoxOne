@@ -18,6 +18,8 @@ on:
       - "mentions-legales.html"
       - "politique-confidentialite.html"
       - "methodologie-editoriale.html"
+      - "soutenir.html"
+      - "shop/index.html"
   workflow_dispatch:
 
 permissions:
