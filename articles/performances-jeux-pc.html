@@ -2,13 +2,12 @@
 <html lang="fr">
 <head>
 <script>try{const t=localStorage.getItem("zeoxone-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme;}catch(e){document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";}</script>
-<script></script>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="FPS, résolution, upscaling, frame generation : comprends ce qui change vraiment les performances de tes jeux PC.">
+  <meta name="description" content="FPS, fluidité, résolution, latence et upscaling : les notions essentielles pour comprendre les performances d’un jeu sur PC.">
   <link rel="canonical" href="https://flazeoxone-dev.github.io/ZeoxOne/articles/performances-jeux-pc.html">
   <meta name="robots" content="index,follow">
-  <title data-title-fr="Comment évoluent les performances des jeux PC ? — ZeoxOne" data-title-en="How are PC game performance technologies evolving? — ZeoxOne">Comment évoluent les performances des jeux PC ? — ZeoxOne</title>
+  <title data-title-fr="Performances PC en jeu : comprendre les FPS et l’upscaling — ZeoxOne" data-title-en="PC gaming performance: understanding FPS and upscaling — ZeoxOne">Performances PC en jeu : comprendre les FPS et l’upscaling — ZeoxOne</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +15,8 @@
   <link rel="stylesheet" href="../styles.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ZeoxOne">
-  <meta property="og:title" content="Comment évoluent les performances des jeux PC ? — ZeoxOne">
-  <meta property="og:description" content="FPS, résolution, upscaling, frame generation : comprends ce qui change vraiment les performances de tes jeux PC.">
+  <meta property="og:title" content="Performances PC en jeu : comprendre les FPS et l’upscaling — ZeoxOne">
+  <meta property="og:description" content="FPS, fluidité, résolution, latence et upscaling : les notions essentielles pour comprendre les performances d’un jeu sur PC.">
   <meta property="og:url" content="https://flazeoxone-dev.github.io/ZeoxOne/articles/performances-jeux-pc.html">
   <meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85">
   <meta property="og:image:alt" content="Environnement de jeu vidéo sur PC">
@@ -25,8 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85">
   <meta name="twitter:image:alt" content="Environnement de jeu vidéo sur PC">
-  <meta name="twitter:title" content="Comment évoluent les performances des jeux PC ? — ZeoxOne">
-  <meta name="twitter:description" content="FPS, résolution, upscaling, frame generation : comprends ce qui change vraiment les performances de tes jeux PC.">
+  <meta name="twitter:title" content="Performances PC en jeu : comprendre les FPS et l’upscaling — ZeoxOne">
+  <meta name="twitter:description" content="FPS, fluidité, résolution, latence et upscaling : les notions essentielles pour comprendre les performances d’un jeu sur PC.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comment évoluent les performances des jeux PC ?","description":"FPS, résolution, upscaling, frame generation : comprends ce qui change vraiment les performances de tes jeux PC.","datePublished":"2026-11-22","dateModified":"2026-11-29","author":{"@type":"Organization","name":"ZeoxOne","url":"https://flazeoxone-dev.github.io/ZeoxOne/a-propos.html"},"publisher":{"@type":"Organization","name":"ZeoxOne","url":"https://flazeoxone-dev.github.io/ZeoxOne/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://flazeoxone-dev.github.io/ZeoxOne/articles/performances-jeux-pc.html"},"inLanguage":"fr-FR","image":["https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85"],"articleSection":"Gaming","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://flazeoxone-dev.github.io/ZeoxOne/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://flazeoxone-dev.github.io/ZeoxOne/articles.html"},{"@type":"ListItem","position":3,"name":"Comment évoluent les performances des jeux PC ?","item":"https://flazeoxone-dev.github.io/ZeoxOne/articles/performances-jeux-pc.html"}]}</script>
 </head>
@@ -44,7 +43,7 @@
     <nav class="article-breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../articles.html">Articles</a></li><li aria-current="page" data-locale-fr="Comment évoluent les performances des jeux PC ?" data-locale-en="How are PC game performance technologies evolving?">Comment évoluent les performances des jeux PC ?</li></ol></nav>
     <div class="article-heading-visual" style="--article-cover: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85')">
     <div class="eyebrow"><span class="eyebrow-line"></span>DOSSIER · GAMING</div>
-    <h1 data-locale-html-fr="Comment évoluent les performances des jeux PC ?" data-locale-html-en="How are PC game performance technologies evolving?">Comment évoluent les performances des jeux PC ?</h1>
+    <h1 data-locale-html-fr="Performances PC en jeu : comprendre les FPS et l’upscaling" data-locale-html-en="PC gaming performance: understanding FPS and upscaling">Performances PC en jeu : comprendre les FPS et l’upscaling</h1>
     <p class="byline" data-locale-fr="Par ZeoxOne · Mis à jour le 22 novembre 2026" data-locale-en="By ZeoxOne · Updated November 22, 2026">Par ZeoxOne · Mis à jour le 22 novembre 2026</p>
     </div>
     <p class="lead" data-locale-fr="Un compteur élevé de FPS ne garantit pas à lui seul une expérience fluide. La régularité des images, la latence, la résolution et les technologies d'upscaling comptent aussi. Ce guide explique les indicateurs importants et propose une méthode simple pour comparer des performances sans se fier à un chiffre isolé." data-locale-en="A high FPS counter alone does not guarantee a smooth experience. Frame pacing, latency, resolution and upscaling technologies matter too. This guide explains the key indicators and gives you a simple method for comparing performance without relying on a single number.">Un compteur élevé de FPS ne garantit pas à lui seul une expérience fluide. La régularité des images, la latence, la résolution et les technologies d'upscaling comptent aussi. Ce guide explique les indicateurs importants et propose une méthode simple pour comparer des performances sans se fier à un chiffre isolé.</p>
