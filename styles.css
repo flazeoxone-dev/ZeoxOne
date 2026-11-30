@@ -932,3 +932,11 @@ html[data-theme="light"] .button-primary:hover,html[data-theme="light"] .article
 .hero-brand-lockup{width:100%;padding:28px 8px}
 .hero-brand-lockup-image{display:block;width:min(100%,520px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(20,35,55,.10))}
 .hero-brand-lockup p{margin-top:22px}
+
+/* User-provided official ZeoxOne brand images */
+.site-header .brand{gap:0;letter-spacing:normal}
+.site-header .site-logo{display:block;width:154px;height:auto;max-height:48px;object-fit:contain;border-radius:8px;background:#eef2f7;padding:3px 7px;flex-shrink:0}
+.hero-visual.hero-brand-visual{display:block;min-height:0;aspect-ratio:567/454;padding:0;overflow:hidden;border:0;border-radius:16px;background:transparent;box-shadow:none}
+.hero-brand-visual:before{display:none}
+.hero-brand-presentation-image{display:block;width:100%;height:auto;aspect-ratio:567/454;object-fit:contain;border-radius:16px}
+@media(max-width:700px){.site-header .site-logo{width:128px;max-height:42px}.hero-visual.hero-brand-visual{width:100%}}
