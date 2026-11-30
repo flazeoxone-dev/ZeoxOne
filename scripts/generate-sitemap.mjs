@@ -19,6 +19,8 @@ const STATIC_PAGES = [
   "mentions-legales.html",
   "politique-confidentialite.html",
   "methodologie-editoriale.html",
+  "soutenir.html",
+  "shop/",
 ];
 
 function escapeXml(value) {
