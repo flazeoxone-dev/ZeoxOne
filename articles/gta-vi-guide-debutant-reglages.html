@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script>try{const t=localStorage.getItem("zeoxone-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";document.documentElement.style.colorScheme=document.documentElement.dataset.theme;}catch(e){document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('zeoxone-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,10 +110,7 @@
     <a class="button button-primary" href="../index.html">Retour à ZeoxOne ↗</a>
   </main>
   <footer class="site-footer"><div class="wrap footer-bottom"><span>© ZeoxOne. Tous droits réservés.</span><span class="footer-links"><a href="../mentions-legales.html">Mentions légales</a><a href="../politique-confidentialite.html">Politique de confidentialité</a></span></div></footer>
-<script>
-(function(){const r=document.documentElement,k='zeoxone-theme';let t='dark';try{t=localStorage.getItem(k)==='light'?'light':'dark'}catch(e){}r.dataset.theme=t;r.style.colorScheme=t;function paint(){document.querySelectorAll('[data-theme-toggle]').forEach(b=>{const l=r.dataset.theme==='light';b.setAttribute('aria-label',l?'Activer le thème sombre':'Activer le thème clair');b.setAttribute('aria-pressed',String(l));const i=b.querySelector('span:first-child'),s=b.querySelector('.theme-switch-label');if(i)i.textContent=l?'◐':'☼';if(s)s.textContent=l?'Sombre':'Clair'})}document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-toggle]'))return;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';r.style.colorScheme=r.dataset.theme;try{localStorage.setItem(k,r.dataset.theme)}catch(e){}paint()});paint()})();
-</script>
-  <button type="button" class="article-top-button" id="articleTopButton" aria-label="Retour au début de l'article">↑ <span>Retour au début de l'article</span></button>
+<button type="button" class="article-top-button" id="articleTopButton" aria-label="Retour au début de l'article">↑ <span>Retour au début de l'article</span></button>
   <script>(function(){const b=document.getElementById("articleTopButton");if(!b)return;const u=()=>b.classList.toggle("is-visible",window.scrollY>420);window.addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));})();</script>
   <script src="../script.js"></script>
 </body>
