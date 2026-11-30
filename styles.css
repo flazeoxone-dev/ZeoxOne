@@ -883,3 +883,10 @@ html[data-theme="light"] .article-brand-mark img{filter:none}
 html[data-theme="light"] .button-outline,html[data-theme="light"] .article .button-outline,html[data-theme="light"] .article-home-link,html[data-theme="light"] .article-top-button,html[data-theme="light"] .article .button,html[data-theme="light"] .support-actions a{color:#17364b}
 html[data-theme="light"] .button-primary,html[data-theme="light"] .article .button-primary{color:#fff;background:#126f98;border-color:#126f98}
 html[data-theme="light"] .button-primary:hover,html[data-theme="light"] .article .button-primary:hover{color:#fff;background:#0b5b7d}
+
+/* Les images éditoriales apparaissent une seule fois dans le corps : le bandeau titre reste sobre. */
+.article-heading-visual{padding:30px 32px 26px;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.article-heading-visual:before{display:none}
+.article-heading-visual:after{display:none}
+.article-heading-visual h1{max-width:820px}
+@media(max-width:680px){.article-heading-visual{padding:22px 18px 20px;min-height:0}}
