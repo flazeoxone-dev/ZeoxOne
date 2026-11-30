@@ -77,7 +77,9 @@ if(menuToggle && nav){
   menuToggle.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
   nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){const wasOpen=!!(nav&&nav.classList.contains("open"));setMenu(false);if(wasOpen&&menuToggle)menuToggle.focus();} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){const wasOpen=!!(nav&&nav.classList.contains("open"));setMenu(false);document.querySelectorAll(".nav-dropdown[open]").forEach(item=>item.open=false);if(wasOpen&&menuToggle)menuToggle.focus();} });
+document.querySelectorAll(".nav-dropdown").forEach(item=>item.addEventListener("toggle",()=>{if(item.open)document.querySelectorAll(".nav-dropdown[open]").forEach(other=>{if(other!==item)other.open=false;});}));
+document.addEventListener("click",event=>{if(!event.target.closest(".main-nav"))document.querySelectorAll(".nav-dropdown[open]").forEach(item=>item.open=false);});
 document.addEventListener("click",e=>{
   if(nav && menuToggle && nav.classList.contains("open") && !nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
 });
@@ -187,7 +189,7 @@ document.addEventListener("click",event=>{
 /* Persistent dark/light theme */
 (function(){
  const root=document.documentElement,key="zeoxone-theme";
- let theme="dark";try{theme=localStorage.getItem(key)==="light"?"light":"dark"}catch(e){}
+ let theme="light";try{theme=localStorage.getItem(key)==="dark"?"dark":"light"}catch(e){}
  root.dataset.theme=theme;root.style.colorScheme=theme;
  function paint(){document.querySelectorAll("[data-theme-toggle]").forEach(b=>{const light=root.dataset.theme==="light";b.setAttribute("aria-label",light?"Activer le thème sombre":"Activer le thème clair");b.setAttribute("aria-pressed",String(light));const i=b.querySelector("span:first-child"),l=b.querySelector(".theme-switch-label");if(i)i.textContent=light?"◐":"☼";if(l)l.textContent=light?"Sombre":"Clair"})}
  document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-toggle]");if(!b)return;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";root.style.colorScheme=root.dataset.theme;try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});paint();
