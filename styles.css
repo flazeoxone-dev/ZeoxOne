@@ -1039,3 +1039,23 @@ html[data-theme="dark"] .article blockquote{background:#172433!important;color:#
 html[data-theme="dark"] .article code,html[data-theme="dark"] .article pre{background:#0b141e!important;color:#e5edf5!important;border-color:#34485d!important}
 html[data-theme="dark"] .article-brand-mark{background:#111b26ed!important;color:#f5f8fb!important;border-color:#52677d!important}
 html[data-theme="dark"] .hero-visual.hero-brand-visual{background:radial-gradient(ellipse at 50% 46%,#1b2a3a 0%,#111923 62%,#0b1119 100%)!important}
+
+
+/* Identité de marque : panneau bleu clair également en thème sombre */
+html[data-theme="dark"] .hero-visual.hero-brand-visual{
+  background:radial-gradient(ellipse at 50% 44%,#f2f8fc 0%,#e4f0f8 58%,#d7e8f4 100%)!important;
+  border-color:#c3d9e8!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.24)!important;
+}
+html[data-theme="dark"] .hero-visual.hero-brand-visual:before{
+  background:linear-gradient(135deg,rgba(56,189,248,.12),transparent 42%),linear-gradient(315deg,rgba(23,59,104,.08),transparent 48%)!important;
+}
+html[data-theme="dark"] .hero-brand-top,
+html[data-theme="dark"] .hero-brand-bottom,
+html[data-theme="dark"] .hero-brand-wordmark,
+html[data-theme="dark"] .hero-brand-center p{
+  color:#263d52!important;
+}
+html[data-theme="dark"] .hero-brand-top span:last-child,
+html[data-theme="dark"] .hero-brand-wordmark span{color:#087eaf!important}
+html[data-theme="dark"] .hero-brand-bottom{border-top-color:rgba(23,59,104,.18)!important}
