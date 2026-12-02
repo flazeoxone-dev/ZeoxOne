@@ -1118,3 +1118,15 @@ html[data-theme="dark"] .hero-brand-logo{
 }
 @media(max-width:760px){.hero-brand-logo{width:min(70%,270px)!important;padding:14px 20px!important}}
 @media(max-width:420px){.hero-brand-logo{width:76%!important;padding:12px 18px!important}}
+
+
+/* Correctif visibilité : conserver les couleurs natives du fichier Z1.
+   Le fond cyan clair assure le contraste en thème sombre sans masquer le logo. */
+html[data-theme="dark"] .hero-brand-logo{
+  filter:drop-shadow(0 3px 7px rgba(0,20,40,.28))!important;
+  background:linear-gradient(145deg,#dff5ff 0%,#a9ddf4 100%)!important;
+  border:2px solid #70c9ed!important;
+  box-shadow:0 0 0 5px rgba(99,213,255,.16),0 12px 30px rgba(0,0,0,.3)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+}
