@@ -1080,3 +1080,41 @@ html[data-theme="dark"] .hero-brand-logo{
 }
 @media(max-width:760px){.hero-brand-logo{width:min(70%,270px);padding:14px 20px}}
 @media(max-width:420px){.hero-brand-logo{width:76%;padding:12px 18px}}
+
+
+/* Hero ZeoxOne — palette cohérente par thème, tuile Z1 distincte */
+.hero-visual.hero-brand-visual{
+  background:linear-gradient(145deg,#f0f7fc 0%,#e1eff8 52%,#d4e7f4 100%)!important;
+  border:1px solid #c4dbe9!important;
+  color:#203b52;
+}
+.hero-brand-logo{
+  width:min(66%,300px)!important;
+  max-height:190px;
+  padding:18px 24px!important;
+  border:1px solid #b9d8e9!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#c8e9fa 0%,#a9d9f1 100%)!important;
+  box-shadow:0 10px 28px rgba(23,59,104,.16),inset 0 1px 0 rgba(255,255,255,.75)!important;
+  filter:none!important;
+}
+html[data-theme="dark"] .hero-visual.hero-brand-visual{
+  background:linear-gradient(145deg,#173b58 0%,#102d47 55%,#0b2238 100%)!important;
+  border-color:#285675!important;
+  color:#eaf6ff!important;
+}
+html[data-theme="dark"] .hero-brand-top,
+html[data-theme="dark"] .hero-brand-bottom,
+html[data-theme="dark"] .hero-brand-wordmark,
+html[data-theme="dark"] .hero-brand-center p{color:#eaf6ff!important}
+html[data-theme="dark"] .hero-brand-top span:last-child,
+html[data-theme="dark"] .hero-brand-wordmark span{color:#63d5ff!important}
+html[data-theme="dark"] .hero-brand-bottom{border-top-color:rgba(150,213,242,.24)!important}
+html[data-theme="dark"] .hero-brand-logo{
+  background:linear-gradient(145deg,#159bc7 0%,#087eaf 100%)!important;
+  border-color:#6bd8ff!important;
+  box-shadow:0 0 0 5px rgba(99,213,255,.12),0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  filter:brightness(0) invert(1)!important;
+}
+@media(max-width:760px){.hero-brand-logo{width:min(70%,270px)!important;padding:14px 20px!important}}
+@media(max-width:420px){.hero-brand-logo{width:76%!important;padding:12px 18px!important}}
