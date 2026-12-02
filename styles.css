@@ -1130,3 +1130,27 @@ html[data-theme="dark"] .hero-brand-logo{
   opacity:1!important;
   mix-blend-mode:normal!important;
 }
+
+
+/* ===== Fond sombre harmonisé : nuances bleu nuit ===== */
+html[data-theme="dark"] body{
+  background:linear-gradient(135deg,#0b1119 0%,#101b28 48%,#0b1420 100%) fixed!important;
+}
+html[data-theme="dark"] main,
+html[data-theme="dark"] .site-main{
+  background:transparent!important;
+}
+html[data-theme="dark"] main>section:not(.hero):not(.hero-visual):not(.split-callout){
+  background:linear-gradient(120deg,rgba(16,29,43,.96) 0%,rgba(12,22,33,.98) 52%,rgba(15,27,40,.96) 100%)!important;
+}
+html[data-theme="dark"] .topics-section,
+html[data-theme="dark"] .recommendations-band,
+html[data-theme="dark"] .newsletter-section,
+html[data-theme="dark"] .archive-section,
+html[data-theme="dark"] .article-section,
+html[data-theme="dark"] .support-section{
+  background:linear-gradient(120deg,#111e2c 0%,#0d1722 55%,#111d2a 100%)!important;
+}
+html[data-theme="dark"] .ticker{
+  background:linear-gradient(90deg,#101b28 0%,#142233 50%,#101b28 100%)!important;
+}
